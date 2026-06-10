@@ -1,0 +1,320 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>AURA CLOCK - プレミアム・スマートクロック</title>
+  <!-- Google Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;600;800&family=Share+Tech+Mono&display=swap" rel="stylesheet">
+  <!-- Stylesheet -->
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <!-- 背景グラデーション・発光体デコレーション -->
+  <div class="bg-glow bg-glow-1"></div>
+  <div class="bg-glow bg-glow-2"></div>
+  <div class="bg-glow bg-glow-3"></div>
+
+  <div class="app-container">
+    <!-- ヘッダー -->
+    <header class="app-header">
+      <div class="logo">
+        <svg class="logo-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+          <circle cx="12" cy="12" r="10"></circle>
+          <polyline points="12 6 12 12 16 14"></polyline>
+        </svg>
+        <span class="logo-text">AURA CLOCK</span>
+      </div>
+      <div id="header-date" class="header-date">2026年6月2日 火曜日</div>
+    </header>
+
+    <!-- ナビゲーションタブ -->
+    <nav class="nav-tabs">
+      <button class="tab-btn active" data-tab="clock">
+        <svg class="tab-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+          <circle cx="12" cy="12" r="10"></circle>
+          <polyline points="12 6 12 12 16 10"></polyline>
+        </svg>
+        <span>時計</span>
+      </button>
+      <button class="tab-btn" data-tab="world">
+        <svg class="tab-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+          <circle cx="12" cy="12" r="10"></circle>
+          <line x1="2" y1="12" x2="22" y2="12"></line>
+          <path d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"></path>
+        </svg>
+        <span>世界時計</span>
+      </button>
+      <button class="tab-btn" data-tab="stopwatch">
+        <svg class="tab-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+          <circle cx="12" cy="12" r="10"></circle>
+          <polyline points="12 6 12 12 15 15"></polyline>
+          <path d="M12 2v2"></path>
+          <path d="M19 5l-1.5 1.5"></path>
+        </svg>
+        <span>ストップウォッチ</span>
+      </button>
+      <button class="tab-btn" data-tab="timer">
+        <svg class="tab-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+          <circle cx="12" cy="12" r="10"></circle>
+          <path d="M12 2v4"></path>
+          <path d="M12 18v4"></path>
+          <path d="M4.93 4.93l2.83 2.83"></path>
+          <path d="M16.24 16.24l2.83 2.83"></path>
+        </svg>
+        <span>タイマー</span>
+      </button>
+      <button class="tab-btn" data-tab="alarm">
+        <svg class="tab-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+          <path d="M18 8A6 6 0 0 0 6 8c0 7-3 9-3 9h18s-3-2-3-9"></path>
+          <path d="M13.73 21a2 2 0 0 1-3.46 0"></path>
+        </svg>
+        <span>アラーム</span>
+      </button>
+    </nav>
+
+    <!-- メインコンテンツ表示エリア -->
+    <main class="main-content">
+
+      <!-- ================= 1. 時計セクション ================= -->
+      <section id="sec-clock" class="tab-content active">
+        <div class="clock-layout">
+          <!-- アナログ時計 -->
+          <div class="analog-clock-container">
+            <div class="analog-clock" id="analog-clock">
+              <!-- 目盛り -->
+              <div class="clock-face-ticks"></div>
+              <!-- 針 -->
+              <div class="hand hour-hand" id="hour-hand"></div>
+              <div class="hand minute-hand" id="min-hand"></div>
+              <div class="hand second-hand" id="sec-hand"></div>
+              <div class="center-cap"></div>
+            </div>
+          </div>
+
+          <!-- デジタル表示と設定 -->
+          <div class="clock-details">
+            <div class="digital-time-wrapper">
+              <div id="digital-time" class="digital-time">16:44:17</div>
+              <div id="digital-ampm" class="digital-ampm">PM</div>
+            </div>
+            
+            <div id="digital-date" class="digital-date">2026年6月2日 (火)</div>
+
+            <!-- カスタマイズコントロール -->
+            <div class="control-panel">
+              <h3>表示設定</h3>
+              <div class="control-grid">
+                <label class="switch-container">
+                  <span class="label-text">12時間表記</span>
+                  <input type="checkbox" id="pref-12h">
+                  <span class="slider"></span>
+                </label>
+                <label class="switch-container">
+                  <span class="label-text">秒表示</span>
+                  <input type="checkbox" id="pref-show-sec" checked>
+                  <span class="slider"></span>
+                </label>
+                <label class="switch-container">
+                  <span class="label-text">アナログ非表示</span>
+                  <input type="checkbox" id="pref-hide-analog">
+                  <span class="slider"></span>
+                </label>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ================= 2. 世界時計セクション ================= -->
+      <section id="sec-world" class="tab-content">
+        <div class="section-header">
+          <h2>世界時計</h2>
+          <div class="world-clock-add">
+            <select id="world-tz-select" class="custom-select">
+              <option value="" disabled selected>都市を選択して追加...</option>
+              <option value="Asia/Tokyo|東京 (日本)">東京 (UTC+9)</option>
+              <option value="America/New_York|ニューヨーク (米国)">ニューヨーク (UTC-5/EDT)</option>
+              <option value="Europe/London|ロンドン (英国)">ロンドン (UTC+0/BST)</option>
+              <option value="Europe/Paris|パリ (フランス)">パリ (UTC+1/CEST)</option>
+              <option value="Asia/Singapore|シンガポール">シンガポール (UTC+8)</option>
+              <option value="Australia/Sydney|シドニー (豪州)">シドニー (UTC+10)</option>
+              <option value="America/Los_Angeles|ロサンゼルス (米国)">ロサンゼルス (UTC-8/PDT)</option>
+              <option value="Asia/Dubai|ドバイ (UAE)">ドバイ (UTC+4)</option>
+              <option value="Europe/Moscow|モスクワ (ロシア)">モスクワ (UTC+3)</option>
+              <option value="Asia/Kolkata|デリー (インド)">デリー (UTC+5.5)</option>
+            </select>
+            <button id="add-world-clock-btn" class="btn btn-primary">追加</button>
+          </div>
+        </div>
+
+        <div id="world-clock-grid" class="world-clock-grid">
+          <!-- 動的に追加される都市カード -->
+        </div>
+      </section>
+
+      <!-- ================= 3. ストップウォッチセクション ================= -->
+      <section id="sec-stopwatch" class="tab-content">
+        <div class="stopwatch-layout">
+          <div class="stopwatch-display">
+            <span id="sw-min">00</span><span class="colon">:</span><span id="sw-sec">00</span><span class="colon">.</span><span id="sw-ms" class="ms">00</span>
+          </div>
+
+          <div class="button-group">
+            <button id="sw-btn-lap" class="btn btn-secondary" disabled>ラップ</button>
+            <button id="sw-btn-start" class="btn btn-success">スタート</button>
+            <button id="sw-btn-reset" class="btn btn-danger" disabled>リセット</button>
+          </div>
+
+          <div class="lap-container glass-panel">
+            <h3>ラップ履歴</h3>
+            <div class="lap-list-wrapper">
+              <table class="lap-table">
+                <thead>
+                  <tr>
+                    <th>ラップ</th>
+                    <th>ラップタイム</th>
+                    <th>累計時間</th>
+                  </tr>
+                </thead>
+                <tbody id="sw-lap-list">
+                  <!-- ラップタイムがここに追加される -->
+                </tbody>
+              </table>
+              <div id="lap-empty-message" class="empty-message">ラップの記録はありません</div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ================= 4. タイマーセクション ================= -->
+      <section id="sec-timer" class="tab-content">
+        <div class="timer-layout">
+          <!-- タイマーサークルと表示 -->
+          <div class="timer-circle-container">
+            <svg class="timer-svg" viewBox="0 0 200 200">
+              <circle class="timer-track" cx="100" cy="100" r="90" stroke-width="6" fill="transparent"></circle>
+              <circle class="timer-progress" id="timer-progress" cx="100" cy="100" r="90" stroke-width="6" fill="transparent" stroke-dasharray="565.48" stroke-dashoffset="0"></circle>
+            </svg>
+            <div class="timer-time-display-wrapper">
+              <!-- 設定モード時の入力欄 -->
+              <div id="timer-input-wrapper" class="timer-inputs">
+                <input type="number" id="timer-val-hr" min="0" max="99" value="0" placeholder="00">
+                <span class="timer-sep">:</span>
+                <input type="number" id="timer-val-min" min="0" max="59" value="5" placeholder="00">
+                <span class="timer-sep">:</span>
+                <input type="number" id="timer-val-sec" min="0" max="59" value="0" placeholder="00">
+              </div>
+              <!-- カウントダウン表示 -->
+              <div id="timer-countdown-display" class="timer-countdown-display hide">
+                00:05:00
+              </div>
+            </div>
+          </div>
+
+          <!-- クイックプリセット -->
+          <div class="timer-presets">
+            <button class="preset-btn" data-time="60">1分</button>
+            <button class="preset-btn" data-time="300">5分</button>
+            <button class="preset-btn" data-time="600">10分</button>
+            <button class="preset-btn" data-time="1500">25分(ポモドーロ)</button>
+            <button class="preset-btn" data-time="3600">1時間</button>
+          </div>
+
+          <div class="button-group">
+            <button id="timer-btn-cancel" class="btn btn-danger" disabled>キャンセル</button>
+            <button id="timer-btn-start" class="btn btn-primary">スタート</button>
+          </div>
+        </div>
+      </section>
+
+      <!-- ================= 5. アラームセクション ================= -->
+      <section id="sec-alarm" class="tab-content">
+        <div class="alarm-layout">
+          <!-- アラーム新規追加フォーム -->
+          <div class="alarm-add-card glass-panel">
+            <h3>アラーム新規設定</h3>
+            <div class="alarm-form">
+              <div class="time-input-group">
+                <input type="number" id="alarm-hr" min="0" max="23" placeholder="時" value="07">
+                <span class="sep">:</span>
+                <input type="number" id="alarm-min" min="0" max="59" placeholder="分" value="00">
+              </div>
+              
+              <div class="alarm-label-input">
+                <input type="text" id="alarm-label" placeholder="アラーム名 (例: 起床時間)" class="custom-input">
+              </div>
+
+              <div class="day-selector">
+                <label class="day-checkbox">
+                  <input type="checkbox" value="1">
+                  <span>月</span>
+                </label>
+                <label class="day-checkbox">
+                  <input type="checkbox" value="2">
+                  <span>火</span>
+                </label>
+                <label class="day-checkbox">
+                  <input type="checkbox" value="3">
+                  <span>水</span>
+                </label>
+                <label class="day-checkbox">
+                  <input type="checkbox" value="4">
+                  <span>木</span>
+                </label>
+                <label class="day-checkbox">
+                  <input type="checkbox" value="5">
+                  <span>金</span>
+                </label>
+                <label class="day-checkbox">
+                  <input type="checkbox" value="6">
+                  <span>土</span>
+                </label>
+                <label class="day-checkbox">
+                  <input type="checkbox" value="0">
+                  <span>日</span>
+                </label>
+              </div>
+
+              <button id="add-alarm-btn" class="btn btn-primary btn-block">アラームを追加する</button>
+            </div>
+          </div>
+
+          <!-- 設定済みアラームリスト -->
+          <div class="alarm-list-container glass-panel">
+            <h3>設定済みのアラーム</h3>
+            <div id="alarm-list" class="alarm-list">
+              <!-- 動的アラームリスト -->
+            </div>
+            <div id="alarm-empty-message" class="empty-message">アラームは設定されていません</div>
+          </div>
+        </div>
+      </section>
+
+    </main>
+  </div>
+
+  <!-- アラートモーダル (タイマー/アラーム鳴動時用) -->
+  <div id="alarm-overlay" class="alarm-overlay hide">
+    <div class="alarm-modal glass-panel">
+      <div class="alarm-ring-icon">
+        <svg class="ring-svg animated" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+          <path d="M18 8A6 6 0 0 0 6 8c0 7-3 9-3 9h18s-3-2-3-9"></path>
+          <path d="M13.73 21a2 2 0 0 1-3.46 0"></path>
+        </svg>
+      </div>
+      <h2 id="alarm-modal-title">時間になりました！</h2>
+      <p id="alarm-modal-desc">アラーム</p>
+      <div class="modal-buttons">
+        <button id="alarm-modal-snooze" class="btn btn-secondary hide">スヌーズ (5分)</button>
+        <button id="alarm-modal-stop" class="btn btn-danger">停止</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- JavaScript -->
+  <script src="app.js"></script>
+</body>
+</html>
